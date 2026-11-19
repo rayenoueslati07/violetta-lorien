@@ -1,0 +1,15 @@
+<svg width="512" height="512" viewBox="0 0 512 512" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Spektif Studio">
+  <title>Spektif Studio</title>
+  <defs>
+    <linearGradient id="sh-s" x1="200" y1="150" x2="312" y2="362" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#4FC638"/>
+      <stop offset="0.46" stop-color="#79E441"/>
+      <stop offset="1" stop-color="#0F7C31"/>
+    </linearGradient>
+  </defs>
+  <!-- One continuous S ribbon. Round caps are the ball terminals; the open bowls
+       carve the top-right and bottom-left teardrop counters. The gradient peaks
+       bright at the center crossing, echoing the original mark's highlight band. -->
+  <path d="M338 166 C300 128 218 126 188 172 C160 214 210 240 256 256 C302 272 352 298 324 340 C294 384 212 384 174 346"
+        stroke="url(#sh-s)" stroke-width="82" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

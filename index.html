@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Violetta Lorien | Beytepe, Ankara</title>
+<meta name="description" content="Violetta Lorien: Bilkent ile Hacettepe arasında, Beytepe'de 247 rezidans. Blokları gezin, katı seçin, dairelerin içine bakın.">
+<meta name="theme-color" content="#2b0d19">
+<meta name="robots" content="noindex,nofollow">
+<link rel="stylesheet" href="fonts/fonts.css">
+<link rel="stylesheet" href="css/site.css?v=21">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<link rel="stylesheet" href="css/bordo.css?v=21">
+<link rel="preload" as="image" href="img/photo/lorien-2000.webp">
+</head>
+<body>
+<div id="loader" aria-hidden="true"><img src="img/logo.png" alt=""><span>Yükleniyor</span></div>
+
+<header id="top">
+  <nav class="left" id="nav" aria-label="Ana menü">
+    <a href="#hero">Katlar</a><a href="#daireler">Daireler</a><a href="#odalar">Odalar</a><a href="#konum">Konum</a><a href="#sosyal">Yaşam</a><a href="#galeri">Galeri</a>
+  </nav>
+  <a class="mark" href="#hero" aria-label="Violetta Lorien"><img src="img/logo.png" alt="Violetta Lorien" width="184" height="44"></a>
+  <div class="right"><a class="phone" href="tel:+904449918">444 99 18</a><a class="cta" href="#iletisim">Bilgi al</a></div>
+  <button class="burger" id="burger" aria-label="Menü"><i></i><i></i></button>
+</header>
+
+<section id="hero" aria-label="Proje girişi">
+  <div id="cam">
+    <svg id="stage" viewBox="0 0 1800 1013" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Violetta Lorien blokları. Blokları ok tuşlarıyla gezin, bir kata tıklayın.">
+      <image id="tod0" href="img/photo/lorien-3800.webp" x="0" y="0" width="1800" height="1013.6" preserveAspectRatio="none"/>
+      <image id="tod1" href="img/photo/sunset-2000.webp" x="0" y="0" width="1800" height="1013.6" preserveAspectRatio="none" opacity="0"/>
+      <image id="tod2" href="img/photo/night-2000.webp" x="0" y="0" width="1800" height="1013.6" preserveAspectRatio="none" opacity="0"/>
+      <g id="ov"></g><g id="lines"></g><g id="bands"></g><g id="pods"></g>
+    </svg>
+  </div>
+  <div class="vig"></div>
+  <div class="cap on" data-s="0">
+    <div class="eyebrow">Beytepe &middot; Ankara</div>
+    <h1>Beytepe'nin en seçkin hattında <em>yeni bir yaşam</em> standardı.</h1>
+    <p>Dört blokta 247 rezidans. Bir blok seçin, ardından bir kat.</p>
+  </div>
+  <div class="cap" data-s="1"><div class="eyebrow">Blok</div><h2>A</h2><p><b>22</b> kat <i></i> <b>101</b> daire</p><span class="hint">Bir kata tıklayın</span></div>
+  <div class="cap" data-s="2"><div class="eyebrow">Blok</div><h2>B</h2><p><b>8</b> kat <i></i> <b>45</b> daire</p><span class="hint">Bir kata tıklayın</span></div>
+  <div class="cap" data-s="3"><div class="eyebrow">Blok</div><h2>C</h2><p><b>16</b> kat <i></i> <b>86</b> daire</p><span class="hint">Bir kata tıklayın</span></div>
+  <div class="cap" data-s="4"><div class="eyebrow">Blok</div><h2>D</h2><p><b>3</b> bodrum kat <i></i> <b>15</b> daire</p><span class="hint">Bir kata tıklayın</span></div>
+  <button class="arr prev" id="prev" aria-label="Önceki blok"><svg viewBox="0 0 24 24"><path d="M15 4 7 12l8 8"/></svg></button>
+  <button class="arr next" id="next" aria-label="Sonraki blok"><svg viewBox="0 0 24 24"><path d="m9 4 8 8-8 8"/></svg></button>
+  <nav class="dots" id="dots" aria-label="Bloklar"></nav>
+  <div class="tip" id="tip"><b></b><span></span></div>
+  <div class="tod" id="tod" role="group" aria-label="Günün saati"><button class="on" data-t="0">Gündüz</button><button data-t="1">Gün batımı</button><button data-t="2">Akşam</button></div>
+  <div class="by">Menekşe Yapı</div>
+</section>
+
+<section id="fv" role="dialog" aria-modal="true" aria-label="Kat detayı"></section>
+
+<main>
+<section class="sec" id="proje">
+  <div class="wrap two">
+    <div class="reveal"><div class="eyebrow">Violetta Lorien</div><h2>Herkes için değil; yaşam standardını <em>yükseltmeyi</em> seçenler için.</h2></div>
+    <div class="reveal"><p class="lead">Beytepe'nin en değerli aksında, Bilkent Üniversitesi ile Hacettepe Üniversitesi arasında konumlanan Violetta Lorien; düşük yoğunluklu mimarisi, yüksek mahremiyeti ve geniş yaşam alanlarıyla ayrıcalıklı bir yaşam sunuyor. Menekşe Yapı imzasıyla.</p></div>
+  </div>
+  <div class="wrap">
+    <ul class="nums reveal">
+      <li><b data-count="247">247</b><span>rezidans · düşük yoğunluk</span></li>
+      <li><b>100–315</b><span>m² daire seçeneği</span></li>
+      <li><b>3,80</b><span>m'ye varan tavan (net 3,20–3,80)</span></li>
+      <li><b data-count="1500" data-sep="1">1.500</b><span>m² sosyal alan</span></li>
+    </ul>
+    <p class="slogan reveal">Zamanınız, hak ettiği yerde geçsin.</p>
+  </div>
+</section>
+
+<section class="sec alt" id="daireler">
+  <div class="wrap two">
+    <div class="reveal"><div class="eyebrow">Daireler</div><h2>Aynı blokta, <em>farklı</em> yaşamlar.</h2></div>
+    <div class="reveal"><p class="lead">Lorien'de iki daire birbirine benzemez. Bahçeye açılan zemin dairelerinden şehre bakan balkonlu katlara, yardımcı odalı VIP dairelerden yüksek tavanlı köşe dairelere kadar. Bir kategori seçin, o dairelerin hangi katlarda olduğunu görün.</p></div>
+  </div>
+  <div class="wrap"><div class="cats reveal" id="cats"></div></div>
+</section>
+
+<section class="pinroom" id="odalar">
+  <div class="pin">
+    <div class="rview" id="rview"></div>
+    <div class="rpanel">
+      <div class="eyebrow">Örnek daire · iç mimari</div>
+      <h2 id="rtitle">Salon</h2>
+      <p class="rlead" id="rlead"></p>
+      <ul class="rfeat" id="rinfo"></ul>
+      <div class="rtabs" id="rtabs"></div>
+      <span class="rscroll">Kaydırın, odalar değişsin</span>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="tipler">
+  <div class="wrap two">
+    <div class="reveal"><div class="eyebrow">Daire tipleri</div><h2>Çok tip değil, <em>doğru</em> tipler.</h2></div>
+    <div class="reveal"><p class="lead">2+1'den yardımcı odalı 5+1'e. Bir karta tıklayın, tipin planını ve hangi katlarda olduğunu görün.</p></div>
+  </div>
+  <div class="wrap"><div class="tgrid reveal" id="tgrid"></div></div>
+</section>
+
+<section class="sec alt" id="konum">
+  <div class="wrap two">
+    <div class="reveal"><div class="eyebrow">Konum</div><h2>Eğitimin ve teknolojinin <em>kalbinde</em>.</h2></div>
+    <div class="reveal"><p class="lead">İhsan Doğramacı Bulvarı'nın hemen yukarısında, Bilkent 3 – Beytepe yolu üzerinde. Bilkent Üniversitesi ile Hacettepe arasında. Listeden bir yere dokunun, mesafeyi görün.</p></div>
+  </div>
+  <div class="wrap">
+    <div class="radar reveal">
+      <div id="lmap" role="application" aria-label="Harita: Violetta Lorien ve çevresi"></div>
+      <div class="rlist">
+        <div class="rtime"><div><b id="rdk">2</b><span>dk araçla</span></div><div><b id="rkm">1</b><span>km</span></div></div>
+        <p id="rname">Bir yer seçin</p>
+        <ul id="plist"></ul>
+        <p class="fine">Mesafe ve süreler araçla yaklaşıktır.</p>
+        <a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=39.858183,32.747637">Yol tarifi al</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="sosyal">
+  <div class="wrap two">
+    <div class="reveal"><div class="eyebrow">Sosyal donatılar</div><h2>İhtiyacınız olan her şey, <em>sitenin içinde</em>.</h2></div>
+    <div class="reveal"><p class="lead">Kapalı havuzdan fitness'a, kreşten kuaföre her şey kendi sitenizde. Kapalı ve açık sosyal alanlara bloklardan asansörle, otoparktan ya da peyzajdan doğrudan ulaşılır.</p></div>
+  </div>
+  <div class="hstrip reveal" id="hstrip" aria-label="Yaşam sahneleri">
+    <figure><img loading="lazy" src="img/c/giris-gece.webp" alt="Karşılama girişi"><figcaption>Karşılama</figcaption></figure>
+    <figure><img loading="lazy" src="img/c/bahce-gece.webp" alt="Su öğeli yürüyüş yolu"><figcaption>Peyzaj ve su</figcaption></figure>
+    <figure><img loading="lazy" src="img/c/lounge.webp" alt="Lounge"><figcaption>Lounge</figcaption></figure>
+    <figure><img loading="lazy" src="img/c/havuz.webp" alt="Yarı olimpik kapalı havuz"><figcaption>Yarı olimpik havuz</figcaption></figure>
+    <figure><img loading="lazy" src="img/c/sauna.webp" alt="Sauna"><figcaption>Sauna</figcaption></figure>
+    <figure><img loading="lazy" src="img/c/fitness.webp" alt="Fitness"><figcaption>Fitness</figcaption></figure>
+    <figure><img loading="lazy" src="img/c/peyzaj.webp" alt="Havuz güverte ve peyzaj"><figcaption>Güverte ve bahçe</figcaption></figure>
+  </div>
+  <div class="wrap"><div class="cols3 reveal">
+    <div><h3>Spor &amp; sağlık</h3><ul><li>Yarı olimpik kapalı havuz, 25 × 7,5 m</li><li>Çocuk havuzu, 7,5 × 3,5 m</li><li>Hamam, sauna, buhar odası</li><li>Fitness ve masaj odası</li></ul></div>
+    <div><h3>Günlük yaşam &amp; aile</h3><ul><li>Market, kafe ve vitamin bar</li><li>Kadın ve erkek kuaförü</li><li>Oto yıkama, lastik oteli, kuru temizleme</li><li>Kreş, 250 m² ve 100 m² bahçe</li><li>Veteriner ve hayvan oteli</li></ul></div>
+    <div><h3>Çalışma &amp; açık alan</h3><ul><li>Sessiz çalışma ve toplantı odaları</li><li>Amfi, açık hava sineması</li><li>Yoga ve pilates alanı, seyir terası</li><li>Çocuk oyun alanı, süs havuzları</li></ul></div>
+  </div>
+  <p class="fine reveal">Yönetim planında sosyal tesis alanlarından bazıları özel işletmeye verilebilir.</p></div>
+</section>
+
+<section class="spa" id="spa">
+  <img src="img/c/havuz.webp" alt="" loading="lazy">
+  <div class="spa-in wrap">
+    <div class="eyebrow">Spa &amp; Wellness</div>
+    <h2>Mevsim ne olursa olsun, size ait bir <em>huzur</em>.</h2>
+    <ul class="nums light">
+      <li><b>25</b><span>m yarı olimpik kapalı havuz</span></li><li><b>8</b><span>m havuz tavan yüksekliği</span></li><li><b>4</b><span>wellness alanı: hamam, sauna, fitness, sağlık kabini</span></li>
+    </ul>
+    <p class="lead">Taş dokular, altın ışık ve yıldız avizeler altında yarı olimpik havuz. Bahçeye ve havuza açılan, gün ışığı alan spor salonu.</p>
+  </div>
+</section>
+
+<section class="sec" id="ozellikler">
+  <div class="wrap two">
+    <div class="reveal"><div class="eyebrow">Her ayrıntısı Menekşe</div><h2>Görünmeyen <em>detaylarda</em>.</h2></div>
+    <div class="reveal"><p class="lead">Her dairede ve her blokta standart olan, teknik şartnameden öne çıkanlar. Markalar teknik şartnameye göre “veya muadili” kapsamındadır.</p></div>
+  </div>
+  <div class="wrap">
+    <div class="atabs reveal" id="atabs"></div>
+    <div class="agrid" id="agrid"></div>
+  </div>
+</section>
+
+<section class="sec alt" id="galeri">
+  <div class="wrap two">
+    <div class="reveal"><div class="eyebrow">Galeri</div><h2>Dışarıda ve <em>içeride</em>.</h2></div>
+    <div class="reveal"><p class="lead">Projenin dış görünümleri ve örnek iç mekan tasarımları. Görseller temsilidir.</p></div>
+  </div>
+  <div class="wrap"><div class="chips" id="gtabs"></div><div class="ggrid" id="ggrid"></div></div>
+</section>
+
+<section class="sec" id="iletisim">
+  <div class="wrap two">
+    <div class="reveal"><div class="eyebrow">Satış ofisi</div><h2>Sizi ağırlamaktan <em>mutluluk</em> duyarız.</h2>
+      <p class="lead" style="margin:18px 0">Satış danışmanlarımız sizi ağırlamak için bekliyor. Proje konumu: Bilkent 3 – Beytepe yolu, Beytepe / Çankaya / Ankara.</p>
+      <ul class="list"><li>WhatsApp<span><a href="https://wa.me/905425333942?text=Merhaba%2C%20Violetta%20Lorien%20hakk%C4%B1nda%20bilgi%20almak%20istiyorum." target="_blank" rel="noopener">0542 533 39 42</a></span></li><li>Satış ofisi<span><a href="tel:+904449918">444 99 18</a></span></li><li>E-posta<span><a href="mailto:iletisim@menekseyapi.com.tr">iletisim@menekseyapi.com.tr</a></span></li><li>Web<span><a href="https://menekseyapi.com.tr" target="_blank" rel="noopener">menekseyapi.com.tr</a></span></li></ul>
+      <a class="btn gold" target="_blank" rel="noopener" href="https://wa.me/905425333942?text=Merhaba%2C%20Violetta%20Lorien%20hakk%C4%B1nda%20bilgi%20almak%20istiyorum.">WhatsApp'tan yazın</a></div>
+    <form class="contact reveal" id="cform">
+      <input name="ad" placeholder="Ad Soyad" required autocomplete="name">
+      <input name="tel" type="tel" placeholder="Telefon" required autocomplete="tel">
+      <textarea name="mesaj" placeholder="Mesajınız (ilgilendiğiniz blok, kat veya daire tipi)"></textarea>
+      <button class="btn gold" type="submit">Talebi gönderin</button>
+      <p class="fine" id="fmsg">Gönder düğmesi, mesajınızı WhatsApp üzerinden satış danışmanımıza iletir.</p>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer>
+  <img src="img/logo.png" alt="Violetta Lorien" width="200" height="60">
+  <p>Bu sayfadaki görseller mimari görselleştirme ve temsili iç mekân tasarımlarıdır; manzara, mobilya ve dekorasyon bilgilendirme amaçlıdır. Alanlar mimari projeden alınmıştır. Firma, proje ve malzemelerde değişiklik yapma hakkını saklı tutar.</p>
+  <p>Menekşe Yapı &middot; <a href="tel:+904449918">444 99 18</a> &middot; <a href="https://wa.me/905425333942" target="_blank" rel="noopener">WhatsApp 0542 533 39 42</a> &middot; iletisim@menekseyapi.com.tr</p>
+  <p>Mimari: Gökhan Aksoy Mimarlık &middot; İç mimari: Akyol Mimarlık &middot; Peyzaj: Çevre Peyzaj &middot; Statik: Alp-El Mühendislik</p>
+</footer>
+
+<div id="lb" role="dialog" aria-modal="true"><button class="x" id="lbx" aria-label="Kapat">&times;</button><div class="card" id="lbcard"></div></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script src="js/app.js?v=21" defer></script>
+<script src="js/map.js?v=21" defer></script>
+<script src="js/extra.js?v=21" defer></script>
+<script src="js/features.js?v=21" defer></script>
+<script src="js/assistant.js?v=21" defer></script>
+</body>
+</html>
