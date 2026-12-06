@@ -395,3 +395,12 @@ html.lock{overflow:hidden}
 .chat.typing .chat-dots{display:flex}.chat.typing .chat-body{display:none}
 @media (max-width:760px){.chat{right:12px;bottom:12px}}
 @media (prefers-reduced-motion:reduce){.chat{transition:none}.chat-dots i{animation:none}}
+
+/* the invitation stands in the sky beside the towers on wide screens; elsewhere it stays in the corner */
+.chat-who img{width:46px;height:46px;padding:9px}
+.stage.dive .chat{opacity:0;pointer-events:none}
+@media (min-width:1500px) and (min-height:760px){
+  .stage .chat{position:absolute;right:auto;bottom:auto;left:43%;top:9%;z-index:3;width:clamp(270px,19vw,340px);border-radius:16px 16px 16px 4px;transform-origin:0 100%}
+  .stage .chat::after{content:"";position:absolute;left:18px;bottom:-9px;width:18px;height:18px;background:#fbf5f0;transform:rotate(45deg);border-radius:2px}
+  .stage .chat .chat-body p{font-size:13.5px}
+}
