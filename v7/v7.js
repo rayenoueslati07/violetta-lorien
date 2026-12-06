@@ -48,10 +48,11 @@
     var lsw = $('light');
     if (lsw) lsw.addEventListener('click', function (e) {
       var b = e.target.closest('button'); if (!b) return; var m = b.getAttribute('data-l');
-      if (lay[m] && !lay[m].getAttribute('href')) lay[m].setAttribute('href', '../img/photo/' + m + '-' + sfx);
+      if (lay[m] && !lay[m].getAttribute('href')) lay[m].setAttribute('href', '../img/photo/' + m + '-' + sfx + '?v=2');
       for (var k in lay) lay[k].classList.toggle('on', k === m);
       [].forEach.call(lsw.children, function (c) { c.setAttribute('aria-pressed', c === b); });
     });
+    if (lsw) { var d0 = lsw.querySelector('[data-l="sunset"]'); if (d0) d0.click(); }   // the dusk picture is the default: it suits the bordeaux
     ['A', 'B', 'C', 'D'].forEach(function (b) {
       var g = el('g', { 'class': 'blk', 'data-b': b }), box = [1e9, 1e9, -1e9, -1e9];
       order[b].forEach(function (f) {
