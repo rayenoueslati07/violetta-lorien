@@ -75,7 +75,14 @@
       [].forEach.call(tabs.children, function (t) { t.setAttribute('aria-pressed', t.getAttribute('data-b') === b); });
       var st = stage.getBoundingClientRect(), wide = !mq.matches && st.width / st.height > 1.64;   // fill the frame only when no tower gets cut
       svg.setAttribute('preserveAspectRatio', wide ? 'xMidYMid slice' : 'xMidYMid meet');
-      if (!mq.matches) { svg.setAttribute('viewBox', FULL); return; }
+      if (!mq.matches) {
+        var asp = st.width / st.height;
+        if (asp > 3800 / 2140) {          // wide, short window: crop sky and foreground, never the top of block A
+          var h = 3800 / asp, y0 = Math.max(0, Math.min(250, 2140 - h));
+          svg.setAttribute('viewBox', '0 ' + y0.toFixed(0) + ' 3800 ' + h.toFixed(0));
+        } else svg.setAttribute('viewBox', FULL);
+        return;
+      }
       var x = svg.querySelector('.blk[data-b="' + b + '"]').box, px = 90, top = 150, bot = 110;
       svg.setAttribute('viewBox', [x[0] - px, x[1] - top, x[2] - x[0] + px * 2, x[3] - x[1] + top + bot].join(' '));
     }
