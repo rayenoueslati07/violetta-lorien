@@ -506,3 +506,15 @@ html.lock{overflow:hidden}
 .pnav button:hover{background:#f4e6dc;color:#1b040e}
 .pnav span{font-size:12px;letter-spacing:.2em;min-width:64px;text-align:center}
 .p3d figcaption{margin-top:14px}
+
+/* phone: a compact notification, short message, buttons side by side */
+@media (max-width:760px){
+  .chat{width:min(330px,calc(100vw - 20px));right:10px;bottom:10px;padding:12px 14px 12px}
+  .chat-who img{width:38px;height:38px;padding:7px}
+  .chat-who b{font-size:17px}.chat-who span{font-size:10px}
+  .chat-body p{font-size:13.5px;line-height:1.45;margin:9px 0 10px}
+  .chat .chat-more{display:none}
+  .chat-act{flex-wrap:nowrap;gap:6px}
+  .chat-act a{flex:1 1 0;padding:9px 6px;font-size:10px;letter-spacing:.08em;white-space:nowrap}
+  .chat-x{width:30px;height:30px}.chat-x svg{width:14px;height:14px}
+}
