@@ -10,19 +10,24 @@
 
   document.body.classList.add('open');   // no cover: the site opens straight on the building
 
-  /* a scripted invitation in a chat bubble, five seconds after opening; once per visit, closed with the cross */
+  /* a scripted invitation in a chat bubble, ten seconds after opening. Closed with the cross, it comes back a minute later
+     wherever the visitor is on the page (owner, 2026-12-06); once a button in it is used it stays away. */
   (function () {
     var c = $('chat'); if (!c) return;
-    var seen = false; try { seen = sessionStorage.getItem('v7chat') === '1'; } catch (e) {}
-    if (seen) return;
+    var done = false; try { done = sessionStorage.getItem('v7chat') === 'done'; } catch (e) {}
+    if (done) return;
     $('chatWa').href = WA + encodeURIComponent('Merhaba, Violetta Lorien hakkında bilgi almak istiyorum.');
-    function close() { c.classList.remove('in'); setTimeout(function () { c.hidden = true; }, 350); try { sessionStorage.setItem('v7chat', '1'); } catch (e) {} }
-    c.addEventListener('click', function (e) { if (e.target.closest('.chat-x') || e.target.closest('a')) close(); });
-    setTimeout(function () {
+    function open() {
       c.hidden = false; c.classList.add('typing');
       requestAnimationFrame(function () { requestAnimationFrame(function () { c.classList.add('in'); }); });
       setTimeout(function () { c.classList.remove('typing'); }, 1500);
-    }, 5000);
+    }
+    function close(again) {
+      c.classList.remove('in'); setTimeout(function () { c.hidden = true; if (again) document.body.appendChild(c); }, 350);   // out of the picture: from now on it sits at the corner of the window
+      if (again) setTimeout(open, 60000); else try { sessionStorage.setItem('v7chat', 'done'); } catch (e) {}
+    }
+    c.addEventListener('click', function (e) { if (e.target.closest('.chat-x')) close(true); else if (e.target.closest('a')) close(false); });
+    setTimeout(open, 10000);
   })();
 
   var FULL = '330 150 3250 1800';                       // the part of the 3800 x 2140 render that is shown
