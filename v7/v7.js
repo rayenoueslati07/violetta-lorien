@@ -43,7 +43,6 @@
       var b = e.target.closest('button'); if (!b) return; var m = b.getAttribute('data-l');
       if (lay[m] && !lay[m].getAttribute('href')) lay[m].setAttribute('href', '../img/photo/' + m + '-' + sfx + '?v=2');
       for (var k in lay) lay[k].classList.toggle('on', k === m);
-      stage.style.setProperty('--bg', 'url(../img/photo/' + (m === 'day' ? 'lorien' : m) + '-2000.webp' + (m === 'day' ? '' : '?v=2') + ')');   // soft fill beside the picture
       [].forEach.call(lsw.children, function (c) { c.setAttribute('aria-pressed', c === b); });
     });
     if (lsw) { var d0 = lsw.querySelector('[data-l="sunset"]'); if (d0) d0.click(); }   // the dusk picture is the default: it suits the bordeaux
@@ -68,7 +67,10 @@
     function focusBlock(b) {
       sel = b;
       [].forEach.call(tabs.children, function (t) { t.setAttribute('aria-pressed', t.getAttribute('data-b') === b); });
-      if (!mq.matches) { svg.setAttribute('preserveAspectRatio', 'xMidYMid meet'); svg.setAttribute('viewBox', '0 0 3800 2140'); return; }   // desktop: the whole picture, never cropped
+      if (!mq.matches) {   // desktop: full width; trim only sky above the A label and the lowest trees, never a building
+        var st = stage.getBoundingClientRect(), h = Math.min(2140, 3800 * st.height / st.width), y0 = Math.max(0, Math.min(250, 2140 - h));
+        svg.setAttribute('preserveAspectRatio', 'xMidYMid slice'); svg.setAttribute('viewBox', '0 ' + y0.toFixed(0) + ' 3800 ' + h.toFixed(0)); return;
+      }
       svg.setAttribute('preserveAspectRatio', 'xMidYMid meet');
       var x = svg.querySelector('.blk[data-b="' + b + '"]').box, px = 90, top = 150, bot = 110;
       svg.setAttribute('viewBox', [x[0] - px, x[1] - top, x[2] - x[0] + px * 2, x[3] - x[1] + top + bot].join(' '));
