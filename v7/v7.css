@@ -518,3 +518,12 @@ html.lock{overflow:hidden}
   .chat-act a{flex:1 1 0;padding:9px 6px;font-size:10px;letter-spacing:.08em;white-space:nowrap}
   .chat-x{width:30px;height:30px}.chat-x svg{width:14px;height:14px}
 }
+
+/* phone only pictures that break up the long text columns */
+.mpic{display:none;margin:0}
+@media (max-width:760px){
+  .mpic{display:block;margin:6px 0}
+  .mpic img{display:block;width:100%;aspect-ratio:3/2;object-fit:cover}
+  .about .mpic{margin:4px 0 20px}.about .p+.mpic{margin:22px 0 0}
+  .about-pic{display:none}
+}

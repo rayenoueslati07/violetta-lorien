@@ -250,6 +250,11 @@
     });
     d.appendChild(ul); $('dist').appendChild(d);
   });
+  /* phone: pictures between the distance lists, so the page is not one long column of text */
+  [[2, '../img/gal/03.webp', 'Violetta Lorien ve çevresi'], [5, '../img/gal/02.webp', 'Violetta Lorien, gece görünümü']].forEach(function (p) {
+    var f = h('figure', 'mpic'), im = document.createElement('img'), at = $('dist').children[p[0]];
+    im.src = p[1]; im.alt = p[2]; im.loading = 'lazy'; f.appendChild(im); if (at) $('dist').insertBefore(f, at);
+  });
   function act(i) {
     cur = i;
     pts.forEach(function (p, k) {
