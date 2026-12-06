@@ -329,6 +329,28 @@
     var f = function (v) { return Math.round(v).toLocaleString('tr-TR'); }, pg2 = {}, flat = {};
     res[1].forEach(function (p) { if (!pg2[p.rooms] && !/Bah/.test(p.tip)) { pg2[p.rooms] = p.page; flat[p.rooms] = '../' + p.img; } });
     res[1].forEach(function (p) { if (p.page === 19) { pg2[p.rooms] = p.page; flat[p.rooms] = '../' + p.img; } });   // the 2+1 that has the showcase render
+    /* arrows on the model: the showcase flat first, then every catalogue plan; a plan opens large when touched */
+    (function () {
+      var fig = document.querySelector('.p3d'), doll = $('doll'); if (!fig || !doll) return;
+      var cap = fig.querySelector('figcaption'), cap0 = cap.textContent, i = 0;
+      var list = res[1].slice().sort(function (x, y) { return x.rooms < y.rooms ? -1 : x.rooms > y.rooms ? 1 : x.page - y.page; });
+      var sl = h('button', 'pslide'), im = document.createElement('img'), nav = h('div', 'pnav'), pv = h('button', '', '‹'), nx = h('button', '', '›'), n = h('span');
+      sl.type = pv.type = nx.type = 'button'; sl.hidden = true; sl.appendChild(im);
+      pv.setAttribute('aria-label', 'Önceki plan'); nx.setAttribute('aria-label', 'Sonraki plan');
+      nav.appendChild(pv); nav.appendChild(n); nav.appendChild(nx);
+      fig.insertBefore(sl, cap); fig.insertBefore(nav, cap);
+      function name(p) { return p.rooms + ' · ' + p.tip; }
+      function show(k) {
+        i = (k + list.length + 1) % (list.length + 1); n.textContent = (i + 1) + ' / ' + (list.length + 1);
+        doll.hidden = i > 0; sl.hidden = i === 0;
+        if (!i) { cap.textContent = cap0; return; }
+        var p = list[i - 1]; im.src = 'img/plan3d/p' + p.page + '.webp'; im.alt = name(p) + ' kat planı';
+        cap.textContent = name(p) + ' · Brüt ' + f(p.brut) + ' m² · Büyütmek için dokunun';
+      }
+      pv.addEventListener('click', function () { show(i - 1); }); nx.addEventListener('click', function () { show(i + 1); });
+      sl.addEventListener('click', function () { var p = list[i - 1]; if (p) window.v7plan(p.page, '../' + p.img, name(p), name(p) + ' kat planı'); });
+      show(0);
+    })();
     Object.keys(t).sort().forEach(function (k) {
       var d = h('button'); d.type = 'button';
       d.appendChild(h('b', '', k)); d.appendChild(h('span', '', t[k].n + ' konut'));
@@ -360,7 +382,7 @@
       [].forEach.call($('rvNav').children, function (b, k) { b.classList.toggle('on', k === cur); });
       rv.hidden = false; document.documentElement.classList.add('lock');
       var im = $('rvImg'), bar = $('rvBar'); im.classList.remove('kb'); bar.classList.remove('run'); void im.offsetWidth; im.classList.add('kb');
-      clearTimeout(timer); if (auto) { bar.classList.add('run'); timer = setTimeout(function () { show(cur + 1); }, 6000); }
+      clearTimeout(timer); if (auto) { bar.classList.add('run'); timer = setTimeout(function () { show(cur + 1); }, 3000); }
     }
     var auto = false, timer = 0;
     window.v7room = function (i) { auto = true; show(i); };
@@ -436,4 +458,17 @@
     new MutationObserver(sync).observe(pic, { attributes: true, attributeFilter: ['src'] }); sync();
   }).catch(function () { tilt(box, pic, 30, 18); });
   tilt($('doll'), $('doll'), 18, 12);
+})();
+
+/* gallery: a picture opens large; arrows, keys and a tap outside the picture work */
+(function () {
+  var g = document.getElementById('galeri'), b = document.getElementById('lbox'), im = document.getElementById('lbImg'); if (!g || !b) return;
+  var as = [], i = 0;
+  function show(n) { i = (n + as.length) % as.length; im.src = as[i].getAttribute('href'); im.alt = as[i].querySelector('img').alt; }
+  function close() { b.hidden = true; im.removeAttribute('src'); document.documentElement.style.overflow = ''; }
+  g.addEventListener('click', function (e) { var a = e.target.closest('.gal a'); if (!a) return; e.preventDefault(); as = [].slice.call(a.parentNode.querySelectorAll('a')); show(as.indexOf(a)); b.hidden = false; document.documentElement.style.overflow = 'hidden'; });
+  b.addEventListener('click', function (e) {
+    if (e.target.closest('.lb-p')) show(i - 1); else if (e.target.closest('.lb-n')) show(i + 1); else if (e.target !== im) close();
+  });
+  document.addEventListener('keydown', function (e) { if (b.hidden) return; if (e.key === 'Escape') close(); if (e.key === 'ArrowLeft') show(i - 1); if (e.key === 'ArrowRight') show(i + 1); });
 })();
