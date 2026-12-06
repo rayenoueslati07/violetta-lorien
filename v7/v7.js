@@ -8,14 +8,7 @@
   var nf = function (v) { return v.toLocaleString('tr-TR', { minimumFractionDigits: 1, maximumFractionDigits: 1 }); };
   var WA = 'https://wa.me/905425333942?text=';
 
-  /* cover */
-  var opened = false;
-  function open() { if (opened) return; opened = true; document.body.classList.add('open'); }
-  $('cover').addEventListener('click', open);
-  window.addEventListener('wheel', open, { passive: true, once: true });
-  window.addEventListener('keydown', open, { once: true });
-  window.addEventListener('touchmove', open, { passive: true, once: true });
-  setTimeout(open, 2200);
+  document.body.classList.add('open');   // no cover: the site opens straight on the building
 
   var FULL = '330 150 3250 1800';                       // the part of the 3800 x 2140 render that is shown
   var LABEL = { A: [1028, 330], B: [1785, 985], C: [3075, 585], D: [2190, 1880] };
