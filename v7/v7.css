@@ -358,3 +358,12 @@ html.lock{overflow:hidden}
 @media (max-width:760px){.light{right:10px;top:10px}}
 .pano{background:#12030a;line-height:0}.pano img{display:block;width:100%;height:auto}
 .closing.dark{background:radial-gradient(120% 120% at 50% 0%,#3a1222,#1a0710 70%);color:var(--rose3)}.closing.dark b{color:#fff}
+
+/* desktop: the building picture is shown whole at full width; the heading sits on its sky */
+@media (min-width:761px){
+  .blocks{height:auto;min-height:0;display:block;padding-top:70px;padding-bottom:0}
+  .blocks .intro{position:absolute;left:clamp(18px,4vw,48px);top:92px;z-index:2;pointer-events:none}
+  .blocks .intro h1{background:none;color:#f4e6dc;-webkit-text-fill-color:#f4e6dc;text-shadow:0 1px 18px rgba(27,4,14,.55)}
+  .stage{margin-top:0;aspect-ratio:3800/2140}
+  .stage::before{content:"";position:absolute;left:0;right:0;top:0;height:170px;z-index:1;pointer-events:none;background:linear-gradient(rgba(27,4,14,.6),rgba(27,4,14,0))}
+}
