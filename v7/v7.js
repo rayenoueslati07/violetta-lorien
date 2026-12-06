@@ -19,7 +19,7 @@
   function floorName(f) { return f === 0 ? 'Zemin Kat' : f < 0 ? (-f) + '. Bahçe Katı' : f + '. Kat'; }
   var get = function (u) { return fetch(u).then(function (r) { return r.json(); }); };
 
-  Promise.all([get('../data/units.json'), get('../data/catalog_plans.json'), get('bands.json?v=6')]).then(function (res) {
+  Promise.all([get('../data/units.json'), get('../data/catalog_plans.json'), get('bands.json?v=7')]).then(function (res) {
     res[1].forEach(function (p) { plans[p.page] = p; });
     bands = res[2].bands;
     res[0].forEach(function (u) { var k = u.block + '|' + u.floor; (floors[k] = floors[k] || []).push(u); });
