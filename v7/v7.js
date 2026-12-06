@@ -43,6 +43,7 @@
       var b = e.target.closest('button'); if (!b) return; var m = b.getAttribute('data-l');
       if (lay[m] && !lay[m].getAttribute('href')) lay[m].setAttribute('href', '../img/photo/' + m + '-' + sfx + '?v=2');
       for (var k in lay) lay[k].classList.toggle('on', k === m);
+      stage.style.setProperty('--bg', 'url(../img/photo/' + (m === 'day' ? 'lorien' : m) + '-2000.webp' + (m === 'day' ? '' : '?v=2') + ')');   // soft fill beside the picture
       [].forEach.call(lsw.children, function (c) { c.setAttribute('aria-pressed', c === b); });
     });
     if (lsw) { var d0 = lsw.querySelector('[data-l="sunset"]'); if (d0) d0.click(); }   // the dusk picture is the default: it suits the bordeaux
