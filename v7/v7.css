@@ -368,3 +368,30 @@ html.lock{overflow:hidden}
   .stage::before{content:"";position:absolute;left:0;right:0;bottom:0;height:150px;z-index:1;pointer-events:none;background:linear-gradient(rgba(27,4,14,0),rgba(27,4,14,.55))}
   .stage .light{z-index:3}.stage .tip{z-index:4}
 }
+
+/* phone: the whole picture first */
+@media (max-width:760px){
+  .blocks.all{height:auto;min-height:0;padding-bottom:0}
+  .blocks.all .stage{aspect-ratio:3800/2140}
+}
+/* chat-style invitation */
+.chat{position:fixed;right:22px;bottom:22px;z-index:40;width:min(340px,calc(100vw - 24px));padding:16px 16px 14px;background:#fbf5f0;color:#2a0d18;border-radius:16px 16px 4px 16px;
+  box-shadow:0 18px 50px rgba(10,2,6,.45);opacity:0;transform:translateY(16px) scale(.96);transform-origin:100% 100%;transition:opacity .35s,transform .35s cubic-bezier(.2,.8,.2,1)}
+.chat.in{opacity:1;transform:none}
+.chat-who{display:flex;align-items:center;gap:10px;padding-right:28px}
+.chat-who img{width:36px;height:36px;border-radius:50%;background:#2b0d19;object-fit:contain;padding:7px}
+.chat-who b{display:block;font-family:var(--serif);font-size:17px;font-weight:500;line-height:1.1}
+.chat-who span{font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:#8c6a5a}
+.chat-x{position:absolute;right:8px;top:8px;width:32px;height:32px;display:grid;place-items:center;border:0;background:none;color:#8c6a5a;cursor:pointer}
+.chat-x svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round}
+.chat-body p{margin:12px 0 12px;font-size:14px;line-height:1.55}
+.chat-act{display:flex;gap:8px;flex-wrap:wrap}
+.chat-act a{flex:1 1 auto;padding:11px 12px;text-align:center;font-size:11px;letter-spacing:.14em;text-transform:uppercase;text-decoration:none;border:1px solid #2b0d19;color:#2b0d19}
+.chat-act a:first-child{background:#2b0d19;color:#f4e6dc}
+.chat-dots{display:none;gap:5px;padding:16px 4px 6px}
+.chat-dots i{width:7px;height:7px;border-radius:50%;background:#b18c79;animation:chatdot 1s infinite}
+.chat-dots i:nth-child(2){animation-delay:.15s}.chat-dots i:nth-child(3){animation-delay:.3s}
+@keyframes chatdot{0%,60%,100%{opacity:.3;transform:none}30%{opacity:1;transform:translateY(-3px)}}
+.chat.typing .chat-dots{display:flex}.chat.typing .chat-body{display:none}
+@media (max-width:760px){.chat{right:12px;bottom:12px}}
+@media (prefers-reduced-motion:reduce){.chat{transition:none}.chat-dots i{animation:none}}

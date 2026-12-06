@@ -10,6 +10,21 @@
 
   document.body.classList.add('open');   // no cover: the site opens straight on the building
 
+  /* a scripted invitation in a chat bubble, five seconds after opening; once per visit, closed with the cross */
+  (function () {
+    var c = $('chat'); if (!c) return;
+    var seen = false; try { seen = sessionStorage.getItem('v7chat') === '1'; } catch (e) {}
+    if (seen) return;
+    $('chatWa').href = WA + encodeURIComponent('Merhaba, Violetta Lorien hakkında bilgi almak istiyorum.');
+    function close() { c.classList.remove('in'); setTimeout(function () { c.hidden = true; }, 350); try { sessionStorage.setItem('v7chat', '1'); } catch (e) {} }
+    c.addEventListener('click', function (e) { if (e.target.closest('.chat-x') || e.target.closest('a')) close(); });
+    setTimeout(function () {
+      c.hidden = false; c.classList.add('typing');
+      requestAnimationFrame(function () { requestAnimationFrame(function () { c.classList.add('in'); }); });
+      setTimeout(function () { c.classList.remove('typing'); }, 1500);
+    }, 5000);
+  })();
+
   var FULL = '330 150 3250 1800';                       // the part of the 3800 x 2140 render that is shown
   var LABEL = { A: [1028, 330], B: [1785, 985], C: [3075, 585], D: [2190, 1880] };
   var svg = $('elev'), tip = $('tip'), stage = svg.parentNode;
@@ -63,19 +78,21 @@
     });
 
     /* phone: one block at a time, zoomed so a single floor is easy to tap */
-    var mq = window.matchMedia('(max-width:760px)'), tabs = $('tabs'), sel = 'A';
+    var mq = window.matchMedia('(max-width:760px)'), tabs = $('tabs'), sel = null;   // phone opens on the whole picture; a block is zoomed once chosen
     function focusBlock(b) {
       sel = b;
+      stage.parentNode.classList.toggle('all', !b);
       [].forEach.call(tabs.children, function (t) { t.setAttribute('aria-pressed', t.getAttribute('data-b') === b); });
       if (!mq.matches) {   // desktop: full width; trim only sky above the A label and the lowest trees, never a building
         var st = stage.getBoundingClientRect(), h = Math.min(2140, 3800 * st.height / st.width), y0 = Math.max(0, Math.min(250, 2140 - h));
         svg.setAttribute('preserveAspectRatio', 'xMidYMid slice'); svg.setAttribute('viewBox', '0 ' + y0.toFixed(0) + ' 3800 ' + h.toFixed(0)); return;
       }
       svg.setAttribute('preserveAspectRatio', 'xMidYMid meet');
+      if (!b) { svg.setAttribute('viewBox', '0 0 3800 2140'); return; }
       var x = svg.querySelector('.blk[data-b="' + b + '"]').box, px = 90, top = 150, bot = 110;
       svg.setAttribute('viewBox', [x[0] - px, x[1] - top, x[2] - x[0] + px * 2, x[3] - x[1] + top + bot].join(' '));
     }
-    tabs.addEventListener('click', function (e) { var b = e.target.getAttribute('data-b'); if (b) focusBlock(b); });
+    tabs.addEventListener('click', function (e) { var b = e.target.getAttribute('data-b'); if (b) focusBlock(b === sel ? null : b); });
     window.addEventListener('resize', function () { focusBlock(sel); });
     focusBlock(sel);
 
@@ -83,7 +100,10 @@
     svg.addEventListener('pointerleave', hideTip);
     svg.addEventListener('focusin', function (e) { var k = e.target.getAttribute('data-k'); if (k) showTip(e.target, k); });
     svg.addEventListener('focusout', hideTip);
-    svg.addEventListener('click', function (e) { var k = e.target.getAttribute('data-k'); if (k) show(k); });
+    svg.addEventListener('click', function (e) {
+      if (mq.matches && !sel) { var g = e.target.closest && e.target.closest('.blk'); if (g) focusBlock(g.getAttribute('data-b')); return; }   // whole picture: a tap picks the block first
+      var k = e.target.getAttribute('data-k'); if (k) show(k);
+    });
     svg.addEventListener('keydown', function (e) { var k = e.target.getAttribute('data-k'); if (k && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); show(k); } });
   }
 
